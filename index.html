@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'self'">
+  <title>Grumpy Tomato</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Tomato">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F6F4F1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Bereiche">
+      <a href="#" data-view="public">Anzeige</a>
+      <a href="#statistik" data-view="stats">Statistik</a>
+      <a href="#admin" data-view="admin">Admin</a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="sound" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg>
+      </button>
+      <button type="button" id="theme" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <main>
+    <section id="stage" aria-label="Sparschwein">
+      <div class="scene">
+        <div class="mascot"><div id="mascot" role="img" aria-label="Grummelige Tomate"></div></div>
+        <div class="pig-col">
+          <div id="bubble" hidden><span id="word"></span></div>
+          <div id="pig-scale">
+            <div id="pig-wobble"></div>
+            <div id="coin" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="second"><div id="second" hidden></div></div>
+      </div>
+      <div id="crowd" aria-hidden="true"></div>
+      <p class="amount"><span id="amount">…</span><span class="label">im Sparschwein</span></p>
+    </section>
+
+    <section id="progress" aria-label="Fortschritt">
+      <div id="bar" role="progressbar" aria-label="Fortschritt zur nächsten Überraschung" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+      <div class="bar-text"><span id="bar-text"></span><span id="bar-target"></span></div>
+    </section>
+
+    <section id="login" class="card" hidden>
+      <h1>Tomato Queen</h1>
+      <form id="login-form">
+        <label>GitHub-Schlüssel <input type="password" name="token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required></label>
+        <p class="hint" id="token-hint">Den Schlüssel legst du einmal bei GitHub an. Wie, steht in der Anleitung.</p>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Anmelden</button>
+      </form>
+    </section>
+
+    <section id="admin" aria-label="Admin-Bereich" hidden>
+      <div class="trigger-row">
+        <div class="word-box">
+          <label for="wordinput">Welches Wort?</label>
+          <input type="text" id="wordinput" maxlength="48" autocomplete="off" enterkeyhint="send" placeholder="z. B. Verflixt!" aria-describedby="wordhint">
+          <span id="wordhint">Eintippen, dann Trigger Tomato drücken. Das Wort sehen alle. Bitte keine Namen.</span>
+        </div>
+        <button type="button" id="trigger" aria-label="Trigger Tomato: einen Euro erfassen">Trigger<br>Tomato</button>
+      </div>
+      <div class="toast-slot"><span id="toast" class="toast" role="status" hidden></span></div>
+      <button type="button" id="reverse" class="secondary">Letzten Eintrag stornieren</button>
+      <button type="button" id="empty" class="secondary ghost">Sparschwein leeren</button>
+      <button type="button" id="jump" class="secondary dashed" hidden>Demo: bis kurz vor die nächste Stufe</button>
+      <div class="card log">
+        <h2>Protokoll</h2>
+        <ul id="log"></ul>
+      </div>
+      <button type="button" id="logout" class="link">Abmelden</button>
+      <p class="hint" id="session"></p>
+    </section>
+
+    <section id="stats" aria-label="Statistik" hidden>
+      <div id="tiles"></div>
+      <div class="card">
+        <div class="row">
+          <h2>Euro pro Tag</h2>
+          <div class="ranges">
+            <button type="button" data-range="7">7 Tage</button>
+            <button type="button" data-range="30">30 Tage</button>
+          </div>
+        </div>
+        <div id="chart" role="img"></div>
+        <div id="axis" aria-hidden="true"></div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <caption>Tage mit Einträgen</caption>
+          <thead><tr><th scope="col">Datum</th><th scope="col">Vorfälle</th><th scope="col">Betrag</th></tr></thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Archiv</h2>
+        <ul id="archive"></ul>
+      </div>
+      <p class="hint">High Score und Low Score gelten über alle Runden.</p>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="actions">
+        <button value="cancel" class="secondary" autofocus>Abbrechen</button>
+        <button value="ok" class="primary" id="dialog-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="rain" aria-hidden="true"></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+  <noscript><p class="notice">Bitte aktiviere JavaScript.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="art.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
