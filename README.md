@@ -42,4 +42,4 @@ Alle Dateien außer `config.js` auf GitHub ersetzen. Die Daten liegen auf einem 
 | `art.js` | Illustrationen (Sparschwein, Tomaten, Münze) |
 | `data.js` | Zugriff auf GitHub bzw. Demo-Speicher, Zählregeln, Stufen (`MILESTONES`) |
 | `config.js` | optional: Repository-Name, falls die App nicht unter `name.github.io/repo` läuft |
-| `manifest.webmanifest`, `icon-*.png` | Homescreen-Symbol |
+| `manifest.webmanifest`, `icon-*.png` | Homescreen-Symbol (Tomate), auch als Android-Maskable-Fassung `icon-maskable-512.png` |
